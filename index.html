@@ -48,6 +48,7 @@ select{width:100%;margin-top:6px;font:inherit;color:var(--ink);background:var(--
 .blk{margin-top:30px;padding-top:4px;border-top:1px solid var(--line)}.bh{margin-top:16px;font-size:17px;font-weight:800;display:flex;align-items:center;gap:8px}.bh svg{width:20px;height:20px;color:var(--gold)}.mu{font-weight:500;color:var(--muted)}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .hint{margin-top:8px;font-size:13px;color:var(--muted)}
+a.btn{text-decoration:none;display:flex;align-items:center;justify-content:center;gap:8px}a.btn svg{width:18px;height:18px}
 .dyn{background:var(--sel);border-left:3px solid var(--gold);padding:8px 10px;border-radius:6px;margin-top:12px;color:var(--ink)}
 .cons{margin-top:18px;display:grid;gap:12px}
 .chk{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.45;color:var(--ink);cursor:pointer}
@@ -358,7 +359,7 @@ function validName(n){n=String(n).trim().replace(/\s+/g,' ');const p=n.split(' '
 const hasImgs=()=>S.photos.length+(S.services.includes(0)?S.refs.length:0)>0;
 const MAXMB=20,MAXPH=12,MAXRF=6;
 async function addImgs(files,arr,limit){const msgs=[];for(const f of files){if(arr.length>=limit){msgs.push('En fazla '+limit+' görsel ekleyebilirsiniz.');break}if(!/^image\//.test(f.type)&&!/\.(jpe?g|png|webp|gif|bmp|heic|heif)$/i.test(f.name)){msgs.push('“'+f.name+'” bir görsel dosyası değil.');continue}if(f.size>MAXMB*1048576){msgs.push('“'+f.name+'” '+MAXMB+' MB sınırını aşıyor ('+(f.size/1048576).toFixed(1).replace('.',',')+' MB).');continue}const u=URL.createObjectURL(f);const d=await shrink(u,1600,.8);URL.revokeObjectURL(u);if(!d){msgs.push('“'+f.name+'” okunamadı. JPG veya PNG biçiminde deneyin.');continue}arr.push(d)}return msgs}
-const FIRM={ad:'Aşır Yılmaz Mimarlık',adres:'',eposta:'',tel:'',kep:''};
+const FIRM={ad:'Aşır Yılmaz Mimarlık',adres:'İzmir / Karabağlar',eposta:'asiryilmaz93@gmail.com',tel:'0507 095 71 44',kep:''};
 function showKvkk(){const m=document.createElement('div');m.className='mdl';m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');const fl=(x,ph)=>x?esc(x):'<i>['+ph+' yayın öncesinde eklenecektir]</i>';
 m.innerHTML=`<div class="mdc"><div class="mdh"><b>Aydınlatma Metni</b><button class="mdx" aria-label="Kapat">×</button></div><div class="mdb"><p class="mdn">6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK) madde 10 kapsamındadır. Prototip metnidir; yayın öncesi hukuki inceleme gerekir.</p>
 <h4>1. Veri sorumlusu</h4><p>${esc(FIRM.ad)}. Adres: ${fl(FIRM.adres,'ofis adresi')} · E-posta: ${fl(FIRM.eposta,'e-posta')} · Telefon: ${fl(FIRM.tel,'telefon')}</p>
@@ -368,7 +369,7 @@ m.innerHTML=`<div class="mdc"><div class="mdh"><b>Aydınlatma Metni</b><button c
 <h4>5. Aktarım</h4><p>Verileriniz, yasal zorunluluklar dışında üçüncü kişilerle paylaşılmaz. Hizmetin yürütülmesi için gerekli olduğu ölçüde iş ortaklarına (ör. uygulama ekipleri, danışmanlar) ve bilgi sistemi hizmeti sağlayıcılarına aktarılabilir.</p>
 <h4>6. Saklama süresi</h4><p>Verileriniz, işleme amacının gerektirdiği süre ve ilgili mevzuattaki saklama süreleri boyunca tutulur; sürenin bitiminde silinir, yok edilir veya anonim hale getirilir.</p>
 <h4>7. Haklarınız (KVKK m.11)</h4><p>Verinizin işlenip işlenmediğini öğrenme, bilgi talep etme, amacına uygun kullanılıp kullanılmadığını öğrenme, aktarıldığı kişileri bilme, düzeltme, silme veya yok edilmesini isteme, itiraz etme ve zarara uğramanız halinde tazminat talep etme haklarına sahipsiniz.</p>
-<h4>8. Başvuru</h4><p>Taleplerinizi yazılı olarak veya KEP/e-posta ile iletebilirsiniz. KEP: ${fl(FIRM.kep,'KEP adresi')}</p></div><button class="btn p mdok">Kapat</button></div>`;
+<h4>8. Başvuru</h4><p>Taleplerinizi yazılı olarak veya e-posta ile ${esc(FIRM.eposta)} adresine iletebilirsiniz.${FIRM.kep?' KEP: '+esc(FIRM.kep):''}</p></div><button class="btn p mdok">Kapat</button></div>`;
 $('app').appendChild(m);const c=()=>m.remove();m.querySelector('.mdx').onclick=c;m.querySelector('.mdok').onclick=c;m.onclick=e=>{if(e.target===m)c()}}
 function refHtml(){return `<h2 style="margin-top:32px;font-size:19px">Beğendiğiniz örnek villalar</h2><p class="sub">Varsa hoşunuza giden villa görsellerini ekleyin. Tasarım yönünü anlamamıza yardımcı olur.</p><label class="up" for="rf"><b>Örnek villa görseli ekle</b><span>İsteğe bağlı · en fazla ${MAXRF} görsel · her biri en çok ${MAXMB} MB</span></label><input type="file" id="rf" accept="image/*" multiple hidden><div class="err" id="rpe">${S.rerr.map(esc).join('<br>')}</div><div class="thumbs">${S.refs.map((p,i)=>`<div><img src="${p}" alt="Örnek villa ${i+1}"><button data-rr="${i}" aria-label="Görseli kaldır">×</button></div>`).join('')}</div>`}
 const YAS=['0–5 yıl','6–15 yıl','16–30 yıl','30 yıldan eski'],DURUM=['Oturuluyor','Boş'],SEV=['Hafif yenileme','Orta seviye','Komple yenileme'],ASN=['Var','Yok'];
@@ -485,9 +486,11 @@ function render(){
     v.innerHTML=`<div class="ok"><div class="tick"><i data-lucide="check"></i></div><h2>${q?'Teklif talebiniz alındı':'Arama talebiniz alındı'}</h2>
     <p class="sub">${esc(S.name.trim().split(' ')[0])}, ${q?'fotoğraf ve bilgilerinizi inceleyip size teklif hazırlayacağız.':'ekibimiz en kısa sürede sizi arayacak.'}</p>
     <div class="trk"><span>Talep numaranız</span><b>${esc(S.reqId||'')}</b><button class="btn s" id="cp"><i data-lucide="copy"></i><span id="cpt">Numarayı kopyala</span></button></div>
+    <p class="sub">Talebiniz bize ulaştı. İsterseniz aynı bilgiyi WhatsApp'tan da gönderebilirsiniz, böylece size daha hızlı dönebiliriz.</p>
     <p class="sub">Bu numara ve telefonunuzun son 4 hanesiyle talebinizin durumunu sorgulayabilirsiniz. Bizi aradığınızda numarayı söylemeniz yeterli.</p>
     ${REMOTE?'':'<p class="note">Prototip: talep yalnızca bu cihazda saklanır. Yayın sürümünde talepler ofisin güvenli sunucusuna kaydedilir.</p>'}</div>`;
-    f.innerHTML=`<button class="btn p" id="n">Yeni talep oluştur</button><button class="btn s" id="tq">Talebimi sorgula</button>`;
+    const wm=`Merhaba, ${S.reqId} numaralı ${q?'fiyat teklifi':'arama'} talebimi iletiyorum.\nAd: ${S.name.trim()}\nHizmet: ${S.services.map(i=>SERVICES[i][0]).join(', ')}\nKonum: ${loc()}`;
+    f.innerHTML=`<a class="btn p" id="wa" target="_blank" rel="noopener" href="${waLink(FIRM.tel)}?text=${encodeURIComponent(wm)}"><i data-lucide="message-circle"></i>WhatsApp ile de iletin</a><button class="btn s" id="n">Yeni talep oluştur</button><button class="admlink" id="tq">Talebimi sorgula</button>`;
     $('cp').onclick=async()=>{const x=S.reqId||'';let ok=false;try{await navigator.clipboard.writeText(x);ok=true}catch(e){try{const a=document.createElement('textarea');a.value=x;document.body.appendChild(a);a.select();ok=document.execCommand('copy');a.remove()}catch(e2){}}$('cpt').textContent=ok?'Kopyalandı':'Kopyalanamadı'};
     $('tq').onclick=()=>{S.tq={id:S.reqId||'',p:phoneDigits(S.phone).slice(-4)};go(6)};
     $('n').onclick=()=>{Object.assign(S,{o:{},f:{},services:[],rooms:[],il:'',ilce:'',plot:'',ada:'',parsel:'',refs:[],bizType:'',bizStatus:'',bizWorks:[],bizSched:'',bizDue:'',quality:'',supply:'',bud:{},k:{kvkk:false,foto:false,mkt:false},perr:[],rerr:[],tq:{id:'',p:''},sending:false,reqId:'',photos:[],name:'',phone:''});go(0)};
